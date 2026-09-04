@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriGuard AI - Agricultural Disease Detection Chatbot & Computer Vision</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo">🌱</div>
+      <div class="brand-title">
+        <h1>AgriGuard AI</h1>
+        <p>Real-Time NLP & Vision Crop Disease Assistant</p>
+      </div>
+    </div>
+    
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-tab="chatView">💬 AI Chat & Image Scanner</button>
+      <button class="nav-btn" data-tab="catalog">📚 Disease Directory</button>
+      <button class="nav-btn" data-tab="loadTester">⚡ API Load Tester</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- CHATBOT & VISION VIEW -->
+    <section id="chatView" class="tab-content active">
+      <div class="chat-layout">
+        
+        <!-- Main Chat Box -->
+        <div class="chat-card">
+          <div class="chat-header">
+            <div>
+              <h2 style="font-size: 1.1rem; color: #fff;">Crop Leaf Diagnostic Assistant</h2>
+              <span class="text-muted" style="font-size: 0.75rem;">Describe crop symptoms OR upload a leaf photo for instant computer vision analysis</span>
+            </div>
+            <div class="status-badge">
+              <div class="pulse-dot"></div>
+              <span>NLP & Vision Active</span>
+            </div>
+          </div>
+
+          <div class="chat-body" id="chatBody">
+            <!-- Welcome Message -->
+            <div class="message bot">
+              <div class="avatar">🌿</div>
+              <div class="msg-bubble">
+                Hello! I am your AI Agricultural Assistant. You can describe your plant symptoms in plain text (e.g. <i>"Tomato leaves have concentric rings in brown spots"</i>) OR <b>upload/drag-and-drop a plant leaf image</b> using the 📷 button below for instant AI vision classification!
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Chips -->
+          <div class="quick-prompts">
+            <span class="chip">Tomato leaves concentric brown rings</span>
+            <span class="chip">Potato leaves rotting black patches white mold</span>
+            <span class="chip">Corn leaves reddish brown pustules</span>
+            <span class="chip">Rice leaves diamond spindle lesions</span>
+            <span class="chip">White powdery dust on squash leaves</span>
+          </div>
+
+          <!-- Hidden Image File Input -->
+          <input type="file" id="leafImageInput" accept="image/*" style="display: none;" />
+
+          <!-- Image Preview Thumbnail Bar -->
+          <div id="imagePreviewContainer" class="image-preview-bar" style="display: none;">
+            <img id="imagePreviewThumb" src="" alt="Uploaded leaf preview" />
+            <div class="preview-info">
+              <span id="previewFileName" style="font-weight: 600;">leaf_sample.jpg</span>
+              <span class="text-muted" style="font-size: 0.75rem;">Ready for AI vision scan</span>
+            </div>
+            <button id="cancelImageBtn" class="cancel-btn">✕</button>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="chat-footer">
+            <button id="uploadImageBtn" class="upload-btn" title="Upload Leaf Image">
+              📷 <span>Photo</span>
+            </button>
+            <input type="text" id="userInput" class="input-box" placeholder="Describe symptoms or upload a leaf photo..." autocomplete="off" />
+            <button id="sendBtn" class="send-btn">
+              <span>Send</span>
+              <span>➔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Panel -->
+        <aside class="sidebar-panel">
+          <div class="panel-card">
+            <h3>⚡ Live Diagnostics</h3>
+            <div class="metric-grid">
+              <div class="metric-box">
+                <div class="metric-value" id="lastConfidence">--%</div>
+                <div class="metric-label">Confidence</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-value" id="lastLatency">--ms</div>
+                <div class="metric-label">API Speed</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>📸 Computer Vision Scanner</h3>
+            <p class="text-muted" style="font-size: 0.8rem; margin-bottom: 8px;">Upload leaf photos directly to test the PyTorch MobileNetV2 leaf disease classifier endpoint (`/api/predict-image`).</p>
+            <button id="sidebarUploadBtn" class="send-btn" style="width: 100%; padding: 8px; font-size: 0.85rem;">
+              📷 Scan Leaf Image
+            </button>
+          </div>
+
+          <div class="panel-card">
+            <h3>🌾 Supported Diseases</h3>
+            <ul class="list-styled">
+              <li><b>Tomato:</b> Early Blight, Late Blight</li>
+              <li><b>Potato:</b> Late Blight Decay</li>
+              <li><b>Corn:</b> Common Rust</li>
+              <li><b>Rice:</b> Blast Disease</li>
+              <li><b>Cotton:</b> Leaf Curl Virus</li>
+              <li><b>Fruit/Vegetables:</b> Powdery Mildew, Aphids</li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- DISEASE CATALOG VIEW -->
+    <section id="catalog" class="tab-content">
+      <div style="margin-bottom: 1.5rem;">
+        <h2>Plant Disease & Symptom Directory</h2>
+        <p class="text-muted">Comprehensive crop disease dataset with organic and chemical remedies</p>
+      </div>
+      <div id="catalogGrid" class="catalog-grid">
+        <p class="text-muted">Loading directory...</p>
+      </div>
+    </section>
+
+    <!-- API LOAD TESTER VIEW -->
+    <section id="loadTester" class="tab-content">
+      <div class="tester-box">
+        <h2 style="color: var(--accent-mint); margin-bottom: 8px;">⚡ REST API Concurrent Load Benchmarker</h2>
+        <p class="text-muted" style="margin-bottom: 1.5rem;">Simulate concurrent multi-threaded requests against the Flask REST API `/api/chat` endpoint to test system stability and latency under load.</p>
+        
+        <div class="form-group">
+          <label for="concurrencyInput">Concurrent Worker Threads:</label>
+          <input type="number" id="concurrencyInput" class="form-control" value="20" min="1" max="100">
+        </div>
+        
+        <div class="form-group">
+          <label for="requestsInput">Total Requests to Send:</label>
+          <input type="number" id="requestsInput" class="form-control" value="100" min="10" max="1000">
+        </div>
+
+        <button id="runTestBtn" class="send-btn" style="width: 100%; padding: 12px; font-size: 1rem; margin-top: 10px;">
+          🚀 Run Concurrent Benchmark Test
+        </button>
+
+        <div id="testResult" style="display: none; margin-top: 1.5rem; background: rgba(10, 17, 13, 0.6); padding: 1rem; border-radius: 10px; border: 1px solid var(--border-color);">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

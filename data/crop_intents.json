@@ -1,0 +1,440 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey there",
+        "Good morning",
+        "Good afternoon",
+        "Is anyone there?",
+        "Help me with my farm",
+        "Can you diagnose my crop disease?"
+      ],
+      "responses": [
+        "Hello! I am your AI Agricultural Disease Assistant. Describe your crop symptoms (e.g., leaf spots, yellowing, stem rot) or ask about crop treatments!",
+        "Greetings farmer! How can I help protect your crops today? Tell me what symptoms you are observing on your plants."
+      ],
+      "category": "general",
+      "crop": "general"
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "See you later",
+        "Goodbye",
+        "Thank you",
+        "Thanks for the advice",
+        "That was helpful"
+      ],
+      "responses": [
+        "You are welcome! Keep monitoring your fields and happy farming!",
+        "Glad I could help. Wishing you a healthy and productive harvest!"
+      ],
+      "category": "general",
+      "crop": "general"
+    },
+    {
+      "tag": "tomato_late_blight",
+      "patterns": [
+        "Tomato leaves have dark water-soaked spots with white fungal growth underneath",
+        "Dark green to brown black patches on tomato foliage and stems during wet weather",
+        "Tomato fruit has dark brown greasy lesions and leaves dying rapidly",
+        "Late blight on tomatoes dark brown lesions late season wet cool",
+        "Tomato leaf decay with grayish mold on bottom side of leaf"
+      ],
+      "responses": [
+        "Your tomato crop appears to be infected with **Tomato Late Blight** (*Phytophthora infestans*)."
+      ],
+      "category": "disease",
+      "crop": "Tomato",
+      "disease_name": "Tomato Late Blight",
+      "pathogen": "Phytophthora infestans (Oomycete)",
+      "severity": "High",
+      "symptoms": [
+        "Dark green to water-soaked brown spots on leaves and stems",
+        "White velvety mildew or mold underneath leaves in moist conditions",
+        "Rapid wilting, browning, and collapse of foliage",
+        "Dark brown leathery spots on tomato fruits"
+      ],
+      "treatment": {
+        "organic": [
+          "Apply copper-based fungicide spray every 7-10 days",
+          "Remove and incinerate all infected plants immediately; do not compost",
+          "Prune lower foliage to improve air circulation and prevent soil splashing"
+        ],
+        "chemical": [
+          "Spray Chlorothalonil (1.5g/L) or Mancozeb (2g/L) at first sign",
+          "For severe outbreaks, apply systemic fungicides like Cymoxanil + Mancozeb or Metalaxyl"
+        ],
+        "prevention": [
+          "Use resistant hybrid tomato varieties",
+          "Avoid overhead sprinkler irrigation; use drip irrigation",
+          "Rotate crops with non-solanaceous plants for at least 3 years"
+        ]
+      }
+    },
+    {
+      "tag": "tomato_early_blight",
+      "patterns": [
+        "Tomato leaves have concentric rings in brown dark spots target pattern",
+        "Lower tomato leaves turning yellow with brown spots having target ring pattern",
+        "Yellowing leaves at bottom of tomato stem with dark brown spot concentric circles",
+        "Early blight tomato spots yellow margin bullseye pattern lower leaves",
+        "Brown spots with yellow halos on older lower tomato leaves"
+      ],
+      "responses": [
+        "The symptoms indicate **Tomato Early Blight** (*Alternaria solani*)."
+      ],
+      "category": "disease",
+      "crop": "Tomato",
+      "disease_name": "Tomato Early Blight",
+      "pathogen": "Alternaria solani (Fungus)",
+      "severity": "Medium",
+      "symptoms": [
+        "Concentric target-like dark brown rings on older lower leaves",
+        "Yellowing of leaf tissue surrounding the spots (yellow halo)",
+        "Leaf drop starting from the base of the stem progressing upwards",
+        "Sunken dark spots near stem end of tomato fruit"
+      ],
+      "treatment": {
+        "organic": [
+          "Spray Neem oil solution (5ml/L water) or baking soda spray",
+          "Apply Bio-fungicides containing Bacillus subtilis or Trichoderma viride",
+          "Mulch crop bed with straw to reduce fungal spore splashing from soil"
+        ],
+        "chemical": [
+          "Apply Dithane M-45 (Mancozeb 75% WP) at 2g/Liter of water",
+          "Foliar spray of Azoxystrobin or Difenoconazole"
+        ],
+        "prevention": [
+          "Stake plants upright to keep leaves away from wet soil",
+          "Ensure adequate nitrogen and potassium soil fertilization",
+          "Maintain proper spacing between plants"
+        ]
+      }
+    },
+    {
+      "tag": "potato_late_blight",
+      "patterns": [
+        "Potato leaves rotting with black patches and white fuzzy mold in wet weather",
+        "Potato stems and leaves turning dark brown black with white cottony fungus",
+        "Potato tubers rotting with brown leathery decay underwatered wet field",
+        "Potato leaf blight dark spots whitish under leaf surface",
+        "Rapid collapse of potato vines with dark brown wet spots"
+      ],
+      "responses": [
+        "Your potato crop shows clear symptoms of **Potato Late Blight** (*Phytophthora infestans*)."
+      ],
+      "category": "disease",
+      "crop": "Potato",
+      "disease_name": "Potato Late Blight",
+      "pathogen": "Phytophthora infestans (Oomycete)",
+      "severity": "High",
+      "symptoms": [
+        "Irregular dark brown to black water-soaked lesions on leaves",
+        "White downy spore growth on the underside of leaves during damp conditions",
+        "Rotting stems emitting a foul decay odor",
+        "Reddish-brown dry rot beneath the skin of tubers"
+      ],
+      "treatment": {
+        "organic": [
+          "Destroy infected foliage before tuber harvest to avoid tuber contamination",
+          "Spray Bordeaux mixture (1%) or Copper Oxychloride",
+          "Store tubers in dry, well-ventilated conditions below 10°C"
+        ],
+        "chemical": [
+          "Foliar application of Dimethomorph or Cymoxanil",
+          "Prophylactic spray of Mancozeb prior to canopy closure"
+        ],
+        "prevention": [
+          "Plant certified disease-free seed tubers",
+          "Hill up soil around potato stems to protect tubers from spores",
+          "Eliminate volunteer potato plants and cull piles"
+        ]
+      }
+    },
+    {
+      "tag": "corn_common_rust",
+      "patterns": [
+        "Corn leaves covered in small reddish brown powdery pustules spots",
+        "Maize foliage showing rusty brown raised spots on upper and lower leaf surfaces",
+        "Powdery red rust specks breaking through corn leaf surface",
+        "Corn yellowing with rusty brown dust rubbing off leaves",
+        "Rust spots on maize leaf powdery red spores"
+      ],
+      "responses": [
+        "The symptoms point to **Corn Common Rust** (*Puccinia sorghi*)."
+      ],
+      "category": "disease",
+      "crop": "Corn (Maize)",
+      "disease_name": "Corn Common Rust",
+      "pathogen": "Puccinia sorghi (Fungus)",
+      "severity": "Medium",
+      "symptoms": [
+        "Golden-brown to cinnamon-red oval pustules on leaf blades",
+        "Pustules rupture to release powdery reddish-brown spores",
+        "Premature yellowing and leaf necrosis under heavy infection",
+        "Reduced kernel filling and yield drop"
+      ],
+      "treatment": {
+        "organic": [
+          "Spray Sulfur-based fungicides early in the morning",
+          "Apply neem seed kernel extract (NSKE 5%)",
+          "Ensure optimal field spacing to lower relative humidity"
+        ],
+        "chemical": [
+          "Apply Propiconazole 25% EC (1ml/L) or Tebuconazole",
+          "Spray Pyraclostrobin if rust appears before silking phase"
+        ],
+        "prevention": [
+          "Plant rust-resistant maize hybrids",
+          "Early planting to avoid high late-season humidity",
+          "Manage field weed hosts"
+        ]
+      }
+    },
+    {
+      "tag": "rice_blast",
+      "patterns": [
+        "Rice leaves showing diamond shaped spindle lesions with gray centers",
+        "Paddy crop leaves brownish eye spots spindle shape yellow margin",
+        "Rice neck rot where stem turns black and panicle falls over empty grains",
+        "Spindle shaped spots on rice leaves gray middle brown border",
+        "Rice leaf blast small whitish gray spot turning spindle shape"
+      ],
+      "responses": [
+        "Your rice field appears affected by **Rice Blast** (*Magnaporthe oryzae*)."
+      ],
+      "category": "disease",
+      "crop": "Rice (Paddy)",
+      "disease_name": "Rice Blast",
+      "pathogen": "Magnaporthe oryzae (Fungus)",
+      "severity": "High",
+      "symptoms": [
+        "Diamond-shaped (spindle) spots on leaves with reddish-brown borders and gray centers",
+        "Lesions enlarged causing complete leaf drying and burning",
+        "Blackish discoloration at the neck node causing panicles to fall",
+        "Chaffy or unfilled grains (blank heads)"
+      ],
+      "treatment": {
+        "organic": [
+          "Soak seed in Trichoderma harzianum solution (10g/kg seed) before sowing",
+          "Foliar spray of fresh cow dung slurry extract or neem oil",
+          "Avoid excessive nitrogen fertilizer application"
+        ],
+        "chemical": [
+          "Spray Tricyclazole 75% WP (0.6g/L water)",
+          "Apply Isoprothiolane 40% EC or Kasugamycin at panicle initiation"
+        ],
+        "prevention": [
+          "Use resistant rice cultivars like IR64 or local resistant strains",
+          "Maintain proper water depth in paddy fields",
+          "Split nitrogen fertilizer doses into 3-4 applications"
+        ]
+      }
+    },
+    {
+      "tag": "powdery_mildew",
+      "patterns": [
+        "White powdery dusting coating leaf surface like flour on cucumber squash grape",
+        "Leaves covered in white chalky dust patches turning yellow and brown",
+        "Powdery white coating on upper side of foliage leaves wilting",
+        "White fungal dust patches on plants green leaves turning yellow",
+        "White powder on leaves grapes cucumber squash plant disease"
+      ],
+      "responses": [
+        "This is characteristic of **Powdery Mildew** (Erysiphales species)."
+      ],
+      "category": "disease",
+      "crop": "Multiple (Grapes, Cucumbers, Squash, Peas, Apples)",
+      "disease_name": "Powdery Mildew",
+      "pathogen": "Erysiphe / Podosphaera species (Fungus)",
+      "severity": "Medium",
+      "symptoms": [
+        "White to grayish talcum-powder-like spots on leaves and young stems",
+        "Leaves curling upwards, yellowing, and drying out",
+        "Stunted shoot growth and distorted leaves",
+        "Premature leaf drop exposing fruit to sunscald"
+      ],
+      "treatment": {
+        "organic": [
+          "Mix 1 tablespoon baking soda + 1 tsp liquid soap per gallon water spray",
+          "Spray Potassium bicarbonate or wettable sulfur (2-3g/L)",
+          "Spray diluted milk solution (1 part milk to 9 parts water)"
+        ],
+        "chemical": [
+          "Apply Myclobutanil, Penconazole, or Triadimefon",
+          "Foliar spray of Azoxystrobin"
+        ],
+        "prevention": [
+          "Plant in full sunlight areas with high air circulation",
+          "Avoid excessive shade and overcrowding",
+          "Prune dense plant foliage regularly"
+        ]
+      }
+    },
+    {
+      "tag": "cotton_leaf_curl",
+      "patterns": [
+        "Cotton leaves curling upward thickening veins enation outgrowths",
+        "Cotton plant leaves puckered upward cupping with thickened green veins",
+        "Small leaf-like outgrowths on underside of cotton leaves curling",
+        "Cotton leaf curl virus whitefly infestation stunted plant growth",
+        "Upward leaf curling on cotton crop with green vein thickening"
+      ],
+      "responses": [
+        "The crop is infected with **Cotton Leaf Curl Virus** (CLCuV), transmitted by whiteflies."
+      ],
+      "category": "disease",
+      "crop": "Cotton",
+      "disease_name": "Cotton Leaf Curl Virus (CLCuV)",
+      "pathogen": "Begomovirus (transmitted by Whitefly *Bemisia tabaci*)",
+      "severity": "High",
+      "symptoms": [
+        "Upward or downward cupping and curling of cotton leaves",
+        "Thickening of leaf veins on the lower leaf surface",
+        "Enations (cup-shaped outgrowths) under affected leaves",
+        "Severe stunting of plants and reduced boll production"
+      ],
+      "treatment": {
+        "organic": [
+          "Install yellow sticky traps (15-20 per acre) to trap vector whiteflies",
+          "Spray Neem seed kernel extract (NSKE 5%) or fish oil rosin soap",
+          "Uproot and destroy infected plants showing early leaf curl"
+        ],
+        "chemical": [
+          "Control whitefly vectors using Imidacloprid 17.8% SL (0.5ml/L)",
+          "Spray Thiamethoxam 25% WG or Acetamiprid 20% SP"
+        ],
+        "prevention": [
+          "Sow resistant/tolerant cotton hybrids",
+          "Keep field borders clear of weed hosts like *Abutilon* and weed species",
+          "Avoid late sowing of cotton crops"
+        ]
+      }
+    },
+    {
+      "tag": "apple_scab",
+      "patterns": [
+        "Apple leaves have dull olive green velvet spots turning blackish",
+        "Apple fruit scab dark velvety olive green spots corky cracks",
+        "Olive green to brown velvety spots on apple tree foliage and skin",
+        "Deformed apple fruits with dark scabby crusty spots",
+        "Scab spots on apple leaves brownish black velvety coating"
+      ],
+      "responses": [
+        "The symptoms indicate **Apple Scab** (*Venturia inaequalis*)."
+      ],
+      "category": "disease",
+      "crop": "Apple",
+      "disease_name": "Apple Scab",
+      "pathogen": "Venturia inaequalis (Fungus)",
+      "severity": "Medium-High",
+      "symptoms": [
+        "Olive-green velvety spots on leaves that turn dark brown to black",
+        "Leaf distortion, yellowing, and early foliage drop",
+        "Sunken, corky brown lesions on apple fruits causing cracking",
+        "Deformed or stunted apple fruit growth"
+      ],
+      "treatment": {
+        "organic": [
+          "Spray Liquid Copper or Lime Sulfur at green tip stage",
+          "Rake up and burn all fallen leaves in autumn to eliminate overwintering spores",
+          "Apply bio-control agent Trichoderma viride"
+        ],
+        "chemical": [
+          "Apply Captan 50% WP (2g/L) or Dodine",
+          "Spray Difenoconazole or Dithianon during bloom and petal fall"
+        ],
+        "prevention": [
+          "Plant scab-resistant cultivars (e.g., Liberty, Enterprise, Honeycrisp)",
+          "Prune tree canopy for maximal sunlight penetration and air movement",
+          "Maintain dry orchard floor"
+        ]
+      }
+    },
+    {
+      "tag": "nitrogen_deficiency",
+      "patterns": [
+        "Older lower leaves turning pale yellow while top leaves remain green",
+        "Plant growth stunted with light green pale yellow leaves starting from bottom",
+        "Crop yellowing from leaf tip along midrib lower leaves pale",
+        "Nutrient deficiency yellowing old leaves stunted thin stem",
+        "Nitrogen deficiency crops yellow pale foliage slow growth"
+      ],
+      "responses": [
+        "Your plant exhibits signs of **Nitrogen Deficiency** (Nutrient Disorder)."
+      ],
+      "category": "nutrient",
+      "crop": "General (Corn, Wheat, Vegetables, Fruits)",
+      "disease_name": "Nitrogen (N) Deficiency",
+      "pathogen": "Nutritional Imbalance",
+      "severity": "Low-Medium",
+      "symptoms": [
+        "General chlorosis (yellowing) starting on older bottom leaves",
+        "Yellowing progresses from leaf tip inward along central midrib",
+        "Stunted overall plant growth, thin weak stems, small leaf area",
+        "Premature flowering with reduced yield and pale crop foliage"
+      ],
+      "treatment": {
+        "organic": [
+          "Apply well-rotted farmyard manure or vermicompost to root zone",
+          "Apply liquid fish emulsion or feather meal solution",
+          "Intercrop or rotate with leguminous crops (beans, peas, clover) to fix atmospheric nitrogen"
+        ],
+        "chemical": [
+          "Apply Urea (46% N) top-dressing or Calcium Ammonium Nitrate (CAN)",
+          "Foliar spray of 1-2% Urea solution for quick recovery"
+        ],
+        "prevention": [
+          "Conduct soil test to determine N-P-K requirement before planting",
+          "Use green manure crops like Crotalaria or Sesbania",
+          "Avoid excessive leaching by optimizing irrigation frequency"
+        ]
+      }
+    },
+    {
+      "tag": "pest_aphid_infestation",
+      "patterns": [
+        "Small green black insects clustered on underside of leaf soft stem honeydew sticky",
+        "Leaves curling sticky shiny liquid honeydew black soot mold sap sucking bugs",
+        "Tiny green aphids swarming tender shoots curled foliage sticky leaves",
+        "Aphid infestation plant leaf curling sticky sap sucking bugs",
+        "Black soot mold on foliage caused by tiny sap sucking green bugs"
+      ],
+      "responses": [
+        "Your plant is suffering from an **Aphid Pest Infestation** (*Aphidoidea family*)."
+      ],
+      "category": "pest",
+      "crop": "General (Vegetables, Cotton, Mustard, Fruit Trees)",
+      "disease_name": "Aphid Infestation",
+      "pathogen": "Insect Pest (Aphids / Sap-suckers)",
+      "severity": "Medium",
+      "symptoms": [
+        "Clusters of soft-bodied green, black, or yellow insects under leaves and on young shoots",
+        "Leaves curling inward, distortion of tender tips, and stunted growth",
+        "Excretion of clear sticky honeydew attracting ants",
+        "Development of Black Sooty Mold on leaves covered by honeydew"
+      ],
+      "treatment": {
+        "organic": [
+          "Spray strong stream of water to dislodge aphid clusters",
+          "Spray Insecticidal Soap solution or Neem oil (3-5 ml/L + liquid soap)",
+          "Release natural predators like Ladybug beetles (*Coccinellidae*) or Lacewings"
+        ],
+        "chemical": [
+          "Apply Dimethoate 30% EC (1.7 ml/L) or Imidacloprid 17.8% SL (0.3 ml/L)",
+          "Spray Thiamethoxam 25% WG for systemic control"
+        ],
+        "prevention": [
+          "Use reflective silver mulches to repel flying aphids",
+          "Avoid excessive nitrogen fertilization which produces overly succulent tissue",
+          "Plant companion trap crops like marigolds or mustard"
+        ]
+      }
+    }
+  ]
+}
